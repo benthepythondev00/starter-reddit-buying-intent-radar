@@ -1,0 +1,14 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Reddit Buying-Intent Lead Radar Starter",
+  "description": "Zero-dependency Python and Node.js CLI starter for the Reddit Buying-Intent & Competitor-Burn Lead Radar Apify Actor: fetch fresh Reddit posts asking for a tool, comparing vendors or complaining about a competitor, with a hard spending cap and flat lead CSV export.",
+  "rules": [
+    "Run python3 python/fetch_reddit_intent.py --subreddits SaaS,CRM,shopify --competitors HubSpot,Pipedrive --max-charge 0.05 --csv leads.csv. Node.js 18+ parity CLI: node node/fetch_reddit_intent.mjs with the same flags. Both use only the standard library.",
+    "Set APIFY_TOKEN to a free Apify API token from https://console.apify.com/settings/integrations. No Reddit login, cookie or API key is needed. Use --dry-run to inspect the request and worst-case charge cap without spending.",
+    "The Actor endpoint is POST https://api.apify.com/v2/acts/benthepythondev~reddit-buying-intent-radar/run-sync-get-dataset-items. Input fields: subreddits, productDescription, competitorNames, intentPhrases, maxAgeHours (1-168, default 24), minUrgencyScore (1-10, default 6), onlyNew (default true), monitorName, maxChargeUsd (minimum 0.018), maxPostsPerSubreddit (1-500).",
+    "Output is a JSON array with two rowType values: lead (qualified buying_recommendation, competitor_burn, switching_vendor or hiring_agency post with urgencyScore, mentionedCompetitors, painPoints, budgetSignals, buyerProfile) and subreddit_status (free per-subreddit counts and accounting invariant).",
+    "Starter-derived fields: urgencyTier (hot >= 8, warm >= 6, watch below 6), competitorCount, painPointCount, hasBudgetSignal; on status rows accountingOk and qualifiedRatePct.",
+    "Charge cap math: send maxChargeUsd in the body and maxTotalChargeUsd in the query. The CLI computes the worst case across the active schedule ($0.00005 start + $0.003 per dataset item through 2026-12-26) and the scheduled schedule ($0.01 start + $0.008 per qualified lead from 2026-12-26T14:21:34Z). Filtered noise, duplicates, classifier rejects and status rows are free under the scheduled schedule.",
+    "Never resolve Reddit handles to emails or private profiles. publicBusinessDomain is filled only when the poster wrote a company website in the post or public Reddit bio. The Actor never posts, comments or DMs. Not affiliated with Reddit."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "aid": "benthepythondev:reddit-buying-intent-radar-starter",
+  "name": "Reddit Buying-Intent & Competitor-Burn Lead Radar API",
+  "description": "Scan subreddits newest-first for Reddit posts asking for a tool recommendation, comparing vendors or complaining about a competitor. Returns scored buying-intent leads and free per-subreddit status rows as JSON, with no Reddit login. Open-source starter with Python and Node.js CLIs, OpenAPI 3.1 and a Postman collection.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/starter-reddit-buying-intent-radar/main/apis.json",
+  "created": "2026-12-16",
+  "modified": "2026-12-16",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Reddit",
+    "Lead Generation",
+    "Buying Intent",
+    "Competitor Monitoring",
+    "Social Listening",
+    "Apify",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:reddit-buying-intent-radar-starter",
+      "name": "Reddit Buying-Intent & Competitor-Burn Lead Radar API",
+      "description": "Runs the reddit-buying-intent-radar Apify Actor synchronously. Returns lead rows with intentType, urgencyScore, mentionedCompetitors, painPoints, budgetSignals and buyerProfile, plus subreddit_status rows with post counts and charge accounting.",
+      "humanURL": "https://apify.com/benthepythondev/reddit-buying-intent-radar",
+      "baseURL": "https://api.apify.com/v2",
+      "tags": [
+        "Reddit",
+        "Lead Generation",
+        "Buying Intent",
+        "Competitor Burn",
+        "Apify Actor"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/starter-reddit-buying-intent-radar/main/openapi.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/benthepythondev00/starter-reddit-buying-intent-radar"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/starter-reddit-buying-intent-radar"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/starter-reddit-buying-intent-radar/main/postman_collection.json"
+        },
+        {
+          "type": "Postman Workspace",
+          "url": "https://www.postman.com/benthepythondev0/reddit-buying-intent-lead-radar-starter/overview"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/starter-reddit-buying-intent-radar/main/SKILL.md"
+        },
+        {
+          "type": "llms.txt",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/starter-reddit-buying-intent-radar/main/llms.txt"
+        },
+        {
+          "type": "Context7",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/starter-reddit-buying-intent-radar/main/context7.json"
+        }
+      ]
+    }
+  ]
+}

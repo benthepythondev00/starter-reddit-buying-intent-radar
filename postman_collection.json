@@ -1,0 +1,153 @@
+{
+  "info": {
+    "_postman_id": "b5d2b6f4-3a8e-4b5f-9e3c-7f2a1c4d6e80",
+    "name": "Reddit Buying-Intent Lead Radar Starter",
+    "description": "Postman Collection v2.1 for the Reddit Buying-Intent & Competitor-Burn Lead Radar Apify Actor. Import this collection, set apifyToken to your Apify API token from https://console.apify.com/settings/integrations, and send the POST request to run the Actor and get dataset items synchronously. OpenAPI 3.1: https://github.com/benthepythondev00/starter-reddit-buying-intent-radar/blob/main/openapi.json. Actor page: https://apify.com/benthepythondev/reddit-buying-intent-radar",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.apify.com/v2",
+      "type": "string"
+    },
+    {
+      "key": "apifyToken",
+      "value": "",
+      "type": "string",
+      "description": "Apify API token from https://console.apify.com/settings/integrations"
+    },
+    {
+      "key": "maxTotalChargeUsd",
+      "value": "0.05",
+      "type": "string",
+      "description": "Hard cap on total Apify charge for the run in USD"
+    },
+    {
+      "key": "memory",
+      "value": "512",
+      "type": "string",
+      "description": "Run memory in MB (256-1024)"
+    },
+    {
+      "key": "timeout",
+      "value": "240",
+      "type": "string",
+      "description": "Run timeout in seconds"
+    }
+  ],
+  "item": [
+    {
+      "name": "Run the Actor and return leads",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('returns dataset rows', function () { var rows = pm.response.json(); pm.expect(rows).to.be.an('array'); rows.forEach(function (row) { pm.expect(['lead', 'subreddit_status']).to.include(row.rowType); }); });",
+              "pm.test('lead rows carry intent fields', function () { var rows = pm.response.json(); rows.filter(function (row) { return row.rowType === 'lead'; }).forEach(function (lead) { pm.expect(lead).to.have.property('intentType'); pm.expect(lead).to.have.property('urgencyScore'); pm.expect(lead).to.have.property('permalink'); }); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subreddits\": [\"SaaS\", \"CRM\", \"shopify\"],\n  \"maxAgeHours\": 24,\n  \"minUrgencyScore\": 6,\n  \"onlyNew\": true,\n  \"maxChargeUsd\": 0.05\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/acts/benthepythondev~reddit-buying-intent-radar/run-sync-get-dataset-items?maxTotalChargeUsd={{maxTotalChargeUsd}}&memory={{memory}}&timeout={{timeout}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "acts",
+            "benthepythondev~reddit-buying-intent-radar",
+            "run-sync-get-dataset-items"
+          ],
+          "query": [
+            {
+              "key": "maxTotalChargeUsd",
+              "value": "{{maxTotalChargeUsd}}"
+            },
+            {
+              "key": "memory",
+              "value": "{{memory}}"
+            },
+            {
+              "key": "timeout",
+              "value": "{{timeout}}"
+            }
+          ]
+        },
+        "description": "Runs the Actor synchronously and returns an array of rows. Qualified leads have rowType=lead; free per-subreddit diagnostics have rowType=subreddit_status. maxChargeUsd in the body caps lead billing at $0.01 start + $0.008 per lead; maxTotalChargeUsd in the query caps the total Apify platform charge."
+      }
+    },
+    {
+      "name": "Read Actor metadata and pricing",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('status 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('actor identity matches', function () { var body = pm.response.json(); pm.expect(body.data.name).to.eql('reddit-buying-intent-radar'); pm.expect(body.data.isPublic).to.eql(true); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{apifyToken}}",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/acts/benthepythondev~reddit-buying-intent-radar",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "acts",
+            "benthepythondev~reddit-buying-intent-radar"
+          ]
+        },
+        "description": "Reads live Actor identity, default run options, stats and the active and scheduled pay-per-event pricing arrays."
+      }
+    }
+  ]
+}

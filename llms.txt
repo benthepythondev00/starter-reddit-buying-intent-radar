@@ -1,0 +1,48 @@
+# Reddit Buying-Intent Lead Radar Starter
+
+> Zero-dependency Python and Node.js CLI starter for the Reddit Buying-Intent & Competitor-Burn Lead Radar Apify Actor. Finds fresh Reddit posts where someone asks for a tool recommendation, compares vendors or complains about a competitor, and returns scored JSON leads plus free per-subreddit status rows.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/reddit-buying-intent-radar
+- Actor API page: https://apify.com/benthepythondev/reddit-buying-intent-radar.md
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~reddit-buying-intent-radar/run-sync-get-dataset-items
+- Postman workspace: https://www.postman.com/benthepythondev0/reddit-buying-intent-lead-radar-starter/overview
+- Auth: `Authorization: Bearer $APIFY_TOKEN` (free token at https://console.apify.com/settings/integrations). No Reddit login or API key.
+- Pricing on 2026-12-16: active schedule until 2026-12-26 is $0.00005 run start plus $0.003 per dataset item on Free; scheduled schedule from 2026-12-26T14:21:34Z is $0.01 run start plus $0.008 per qualified lead on every plan. Filtered noise, duplicates, classifier rejects and status rows are free on the scheduled schedule.
+- Input defaults: subreddits `["SaaS","CRM","shopify"]`, maxAgeHours 24, minUrgencyScore 6, onlyNew true.
+- Output rows: `rowType: lead` (qualified, charged) and `rowType: subreddit_status` (free diagnostic per subreddit).
+- Starter-derived fields: `urgencyTier`, `competitorCount`, `painPointCount`, `hasBudgetSignal`, `accountingOk`, `qualifiedRatePct`.
+
+## Files
+
+- `python/fetch_reddit_intent.py`: Python 3.9+ CLI, standard library only
+- `node/fetch_reddit_intent.mjs`: Node.js 18+ ESM CLI, zero dependencies, same flags
+- `openapi.json`: OpenAPI 3.1 specification for the run endpoint
+- `postman_collection.json`: Postman Collection v2.1
+- `examples/sample-input.json`: example monitor input
+- `examples/sample-output.json`: two real lead rows and three status rows from public run `ctv6srIw8piHO7xHg` on 2026-12-15/16, with author handles replaced by `example_user` and starter-derived fields added
+- `schema/input-schema.json`, `schema/dataset-schema.json`, `schema/output-schema.json`: schemas copied from the live build
+- `schema/actor-snapshot.json`: Actor identity, tagged build, active and scheduled pricing, and sample run metadata
+- `SKILL.md`, `skills/reddit-buying-intent-radar/SKILL.md`: Agent Skill for coding assistants
+- `context7.json`, `apis.json`, `llms.txt`: agent and directory metadata
+- `docs/starter-research.md`: dated pricing, competitor and verification notes
+- `tests/test_starter.py`: offline unit tests
+
+## Example input
+
+```json
+{"subreddits":["SaaS","CRM","shopify"],"maxAgeHours":24,"minUrgencyScore":6,"onlyNew":true,"maxChargeUsd":0.05}
+```
+
+## Example command
+
+```bash
+python3 python/fetch_reddit_intent.py --subreddits SaaS,CRM,shopify --competitors HubSpot,Pipedrive --max-charge 0.05 --csv leads.csv
+```
+
+## Output fields
+
+`rowType`, `id`, `title`, `selftext`, `subreddit`, `author`, `permalink`, `link`, `url`, `score`, `num_comments`, `link_flair_text`, `created_utc`, `postAgeMinutes`, `ageHours`, `matchedPhrases`, `intentType`, `urgencyScore`, `mentionedCompetitors`, `painPoints`, `budgetSignals`, `buyerProfile`, `publicBusinessDomain`, `monitorName`, `scraped_at`, plus status row counts.
+
+The starter adds `urgencyTier`, `competitorCount`, `painPointCount`, `hasBudgetSignal`, `accountingOk` and `qualifiedRatePct`. OpenAPI: `openapi.json`. Postman: `postman_collection.json`. License: MIT.

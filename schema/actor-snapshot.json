@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-12-16T13:45:00Z",
+  "source": "https://api.apify.com/v2/acts/benthepythondev~reddit-buying-intent-radar",
+  "actor": {
+    "id": "gfIjBSabA7yJD9rub",
+    "username": "benthepythondev",
+    "name": "reddit-buying-intent-radar",
+    "title": "Reddit Lead Scraper: Buying Intent & Competitor Burn, No Login",
+    "description": "Reddit posts from people asking for a tool, comparing vendors or complaining about a competitor, from subreddits you name. JSON with intentType, urgencyScore, mentionedCompetitors, painPoints, budgetSignals, buyerProfile. No login. $0.008 per qualified lead; noise is free.",
+    "url": "https://apify.com/benthepythondev/reddit-buying-intent-radar",
+    "isPublic": true,
+    "categories": [
+      "LEAD_GENERATION",
+      "SOCIAL_MEDIA",
+      "AI"
+    ],
+    "defaultRunOptions": {
+      "build": "latest",
+      "timeoutSecs": 1800,
+      "memoryMbytes": 512
+    },
+    "stats": {
+      "totalBuilds": 3,
+      "totalRuns": 180,
+      "totalUsers": 2,
+      "totalUsers7Days": 0,
+      "totalUsers30Days": 0,
+      "totalUsers90Days": 0,
+      "lastRunStartedAt": "2026-12-15T20:30:10.051Z",
+      "actorReviewCount": 0,
+      "actorReviewRating": 0,
+      "bookmarkCount": 0,
+      "publicActorRunStats30Days": {
+        "ABORTED": 0,
+        "FAILED": 0,
+        "SUCCEEDED": 27,
+        "TIMED-OUT": 0,
+        "TOTAL": 27
+      }
+    },
+    "taggedBuilds": {
+      "latest": {
+        "id": "UfPdstZyv41ZrTUjW",
+        "buildNumber": "1.0.3",
+        "finishedAt": "2026-12-12T13:22:36.448Z"
+      }
+    }
+  },
+  "pricing": [
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "startedAt": "2026-08-02T09:42:00.000Z",
+      "reasonForChange": "Add progressive Apify plan discounts while preserving every existing Free-tier event price.",
+      "actorChargeEvents": {
+        "apify-actor-start": {
+          "eventTitle": "Actor Start",
+          "eventDescription": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+          "isOneTimeEvent": true,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 5e-05
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 4.5e-05
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 4.25e-05
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 4e-05
+            },
+            "PLATINUM": {
+              "tieredEventPriceUsd": 3.75e-05
+            },
+            "DIAMOND": {
+              "tieredEventPriceUsd": 3.5e-05
+            }
+          }
+        },
+        "apify-default-dataset-item": {
+          "eventTitle": "result",
+          "eventDescription": "Charged per BambooHR job pushed to the default dataset.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.003
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.0027
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.00255
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.0024
+            },
+            "PLATINUM": {
+              "tieredEventPriceUsd": 0.00225
+            },
+            "DIAMOND": {
+              "tieredEventPriceUsd": 0.0021
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    },
+    {
+      "pricingModel": "PAY_PER_EVENT",
+      "startedAt": "2026-12-26T14:21:34.000Z",
+      "reasonForChange": null,
+      "actorChargeEvents": {
+        "apify-actor-start": {
+          "eventTitle": "Actor Start",
+          "eventDescription": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+          "isOneTimeEvent": true,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "PLATINUM": {
+              "tieredEventPriceUsd": 0.01
+            },
+            "DIAMOND": {
+              "tieredEventPriceUsd": 0.01
+            }
+          }
+        },
+        "qualified-lead": {
+          "eventTitle": "Qualified lead",
+          "eventDescription": "Charged for each Reddit post the classifier qualified as buying intent or competitor burn and saved to the dataset. Filtered noise, duplicates, status rows and failed subreddits are free.",
+          "isOneTimeEvent": false,
+          "eventTieredPricingUsd": {
+            "FREE": {
+              "tieredEventPriceUsd": 0.008
+            },
+            "BRONZE": {
+              "tieredEventPriceUsd": 0.008
+            },
+            "SILVER": {
+              "tieredEventPriceUsd": 0.008
+            },
+            "GOLD": {
+              "tieredEventPriceUsd": 0.008
+            },
+            "PLATINUM": {
+              "tieredEventPriceUsd": 0.008
+            },
+            "DIAMOND": {
+              "tieredEventPriceUsd": 0.008
+            }
+          },
+          "isPrimaryEvent": true
+        }
+      }
+    }
+  ],
+  "sampleRun": {
+    "runId": "ctv6srIw8piHO7xHg",
+    "status": "SUCCEEDED",
+    "buildNumber": "1.0.3",
+    "startedAt": "2026-12-15T20:30:10.051Z",
+    "finishedAt": "2026-12-15T20:32:00.804Z",
+    "defaultDatasetId": "pHePs7opfZGaI4isX",
+    "usageTotalUsd": 0.0036481239009102185,
+    "options": {
+      "build": "latest",
+      "timeoutSecs": 150,
+      "memoryMbytes": 512,
+      "maxTotalChargeUsd": 0.1,
+      "maxItems": 37,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 1024
+    }
+  }
+}

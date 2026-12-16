@@ -1,0 +1,123 @@
+{
+  "title": "Reddit Buying-Intent Lead Radar input",
+  "description": "Configure target subreddits, your product context, competitor names, and buying-intent signals. Read-only monitoring; no Reddit login or API key is required.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "subreddits": {
+      "title": "Target subreddits",
+      "type": "array",
+      "editor": "stringList",
+      "prefill": [
+        "SaaS",
+        "CRM",
+        "shopify"
+      ],
+      "default": [
+        "SaaS",
+        "CRM",
+        "shopify"
+      ],
+      "maxItems": 50,
+      "description": "Subreddit names or links to monitor (e.g. SaaS, r/CRM, https://www.reddit.com/r/shopify/). Each subreddit is read newest-first."
+    },
+    "productDescription": {
+      "title": "Product or service description",
+      "type": "string",
+      "editor": "textarea",
+      "description": "Short description of your product, target buyer, and the problem you solve. Used to score relevance and buying intent."
+    },
+    "competitorNames": {
+      "title": "Competitor names to watch",
+      "type": "array",
+      "editor": "stringList",
+      "maxItems": 50,
+      "description": "Competitor brands or tools to track for competitor-burn, complaints, pricing frustration, and switching posts."
+    },
+    "intentPhrases": {
+      "title": "Buying-intent phrases",
+      "type": "array",
+      "editor": "stringList",
+      "maxItems": 100,
+      "default": [
+        "looking for",
+        "alternative to",
+        "alternatives to",
+        "alternative",
+        "alternatives",
+        "switching from",
+        "migrating from",
+        "recommend a",
+        "any recommendations",
+        "recommendation",
+        "suggestions",
+        "anyone using",
+        "anyone tried",
+        "experiences with",
+        "reviews",
+        "what do you use for",
+        "best tool for",
+        "which tool",
+        "which app",
+        "what tool",
+        "what app",
+        "is there a",
+        "need a tool",
+        "need a",
+        "need help with",
+        "hiring",
+        "vs",
+        "worth it",
+        "cheaper",
+        "too expensive",
+        "tired of",
+        "replacing",
+        "budget for"
+      ],
+      "description": "Phrases that pre-match candidate posts before the classifier scores them (case-insensitive substring match). The default list covers B2B buying, comparison, hiring and competitor-burn signals; matched posts that are not real buying intent are rejected by the classifier and cost nothing."
+    },
+    "maxAgeHours": {
+      "title": "Maximum post age (hours)",
+      "type": "integer",
+      "default": 24,
+      "minimum": 1,
+      "maximum": 168,
+      "description": "Only consider posts newer than this many hours. Default 24: with onlyNew on, an hourly schedule still returns each post once. Set 4 to keep only the freshest posts.",
+      "prefill": 24
+    },
+    "minUrgencyScore": {
+      "title": "Minimum urgency score (1-10)",
+      "type": "integer",
+      "default": 6,
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Minimum buying-intent urgency score (1-10) required for a post to qualify as a lead."
+    },
+    "onlyNew": {
+      "title": "Only new posts (KV deduplication)",
+      "type": "boolean",
+      "default": true,
+      "description": "Skip post IDs already processed by earlier runs of the same monitor (stores up to 5,000 seen IDs per monitorName in a named Apify key-value store)."
+    },
+    "monitorName": {
+      "title": "Monitor name",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional name for the KV-store deduplication memory when onlyNew is enabled. Give each scheduled watch its own name; defaults to a hash of your target inputs."
+    },
+    "maxChargeUsd": {
+      "title": "Maximum run charge (USD)",
+      "type": "number",
+      "minimum": 0.01,
+      "description": "Optional hard spending cap in USD for this run, including the $0.01 run start. Each qualified lead costs $0.008; the run stops scoring and saving leads before the next one would pass the cap. Leads left over are not marked as seen, so the next run can still deliver them."
+    },
+    "maxPostsPerSubreddit": {
+      "title": "Maximum newest posts scanned per subreddit",
+      "type": "integer",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 500,
+      "description": "Safety cap on how many newest posts to scan per subreddit per run before moving to the next subreddit."
+    }
+  }
+}

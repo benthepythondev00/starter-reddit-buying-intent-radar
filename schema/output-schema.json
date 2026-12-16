@@ -1,0 +1,17 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.ide.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Reddit Buying-Intent Lead Radar output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Qualified Reddit buying-intent posts",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary (per-subreddit counts, charge, LLM cost)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

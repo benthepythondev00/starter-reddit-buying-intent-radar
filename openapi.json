@@ -1,0 +1,741 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Reddit Buying-Intent & Competitor-Burn Lead Radar API",
+    "version": "1.0.0",
+    "description": "Scan subreddits newest-first for posts asking for a tool recommendation, comparing vendors, or complaining about a competitor. Returns scored lead rows (intentType, urgencyScore, mentionedCompetitors, painPoints, budgetSignals, buyerProfile) and free per-subreddit status rows. No Reddit login or API key is required; only an Apify API token. The bundled Python and Node.js starters add urgencyTier, competitorCount, painPointCount, hasBudgetSignal, accountingOk and qualifiedRatePct.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://apify.com/benthepythondev/reddit-buying-intent-radar"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.apify.com/v2",
+      "description": "Apify REST API"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Leads",
+      "description": "Run the Actor synchronously and return dataset items"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/acts/benthepythondev~reddit-buying-intent-radar/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "runRedditBuyingIntentRadar",
+        "summary": "Find fresh Reddit buying-intent and competitor-burn leads",
+        "description": "Runs the Reddit Buying-Intent Lead Radar Actor and returns its dataset items when the run finishes. One row per qualified lead has rowType=lead; one free row per subreddit has rowType=subreddit_status. Pass maxTotalChargeUsd to cap the Apify platform charge and maxChargeUsd in the body to cap lead billing.",
+        "tags": [
+          "Leads"
+        ],
+        "parameters": [
+          {
+            "name": "maxTotalChargeUsd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "minimum": 1e-05
+            },
+            "description": "Hard cap on total Apify charge for this run in USD."
+          },
+          {
+            "name": "memory",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 256,
+              "maximum": 1024,
+              "default": 512
+            },
+            "description": "Run memory in MB. One start event is charged per GB (minimum one)."
+          },
+          {
+            "name": "timeout",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1800,
+              "default": 240
+            },
+            "description": "Run timeout in seconds."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActorInput"
+              },
+              "example": {
+                "subreddits": [
+                  "SaaS",
+                  "CRM",
+                  "shopify"
+                ],
+                "maxAgeHours": 24,
+                "minUrgencyScore": 6,
+                "onlyNew": true,
+                "maxChargeUsd": 0.05
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Dataset items saved by the run: qualified lead rows and per-subreddit status rows.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/Lead"
+                      },
+                      {
+                        "$ref": "#/components/schemas/SubredditStatus"
+                      }
+                    ]
+                  }
+                },
+                "example": [
+                  {
+                    "rowType": "lead",
+                    "id": "1ylm12f",
+                    "title": "How to accept payments without revealing home address UK?",
+                    "selftext": "Hello! I'm looking to release a few apps and sites with purchases in them. I previously had a limited company and used IconOffices to have an app on the AppStore without my personal address, but their service while it technically worked was slow, and the interface and customer service were pretty horrible. The costs of the business and the offices vs what I was earning (absolutely nothing) wasn't worth it. I'm exploring the sole trader route. Though I still really don't want my personal address visible, name is bad enough but swallowable. I was planning to use Paddle for payments, which apparently won't accept a PO Box. Does anyone have any suggestions for me?",
+                    "subreddit": "SaaS",
+                    "author": "example_user",
+                    "permalink": "https://www.reddit.com/r/SaaS/comments/1ylm12f/how_to_accept_payments_without_revealing_home/",
+                    "link": "https://www.reddit.com/r/SaaS/comments/1ylm12f/how_to_accept_payments_without_revealing_home/",
+                    "url": "https://www.reddit.com/r/SaaS/comments/1ylm12f/how_to_accept_payments_without_revealing_home/",
+                    "score": 2,
+                    "num_comments": 8,
+                    "link_flair_text": null,
+                    "created_utc": "2026-12-15T17:30:39+00:00",
+                    "ageHours": 2.99,
+                    "postAgeMinutes": 180,
+                    "matchedPhrases": [
+                      "suggestions",
+                      "which app",
+                      "vs",
+                      "worth it"
+                    ],
+                    "mentionedCompetitors": [
+                      "IconOffices",
+                      "Paddle"
+                    ],
+                    "intentType": "buying_recommendation",
+                    "urgencyScore": 6,
+                    "painPoints": [
+                      "Need to accept payments without revealing personal home address in the UK",
+                      "Previous virtual office service was slow with horrible interface and customer service",
+                      "High business and office costs relative to low earnings",
+                      "Paddle does not accept PO Box addresses"
+                    ],
+                    "budgetSignals": [],
+                    "buyerProfile": "Sole trader / indie developer releasing apps and sites in the UK",
+                    "publicBusinessDomain": null,
+                    "monitorName": null,
+                    "scraped_at": "2026-12-15T20:30:16.503094+00:00",
+                    "urgencyTier": "warm",
+                    "competitorCount": 2,
+                    "painPointCount": 4,
+                    "hasBudgetSignal": false
+                  },
+                  {
+                    "rowType": "lead",
+                    "id": "1yle752",
+                    "title": "Where do you deploy your apps ? Looking for render alternative",
+                    "selftext": "Recently i noticed render com charging for \"Outbound Bandwidth\" which is pretty wild that every call from my backend to any external service will costs money... I want to migrate to more decent pricing solution, that i can know steady pricing and not increase like crazy by simple usage.. Any Suggestions ? Thought about dokploy + hetzner",
+                    "subreddit": "SaaS",
+                    "author": "example_user",
+                    "permalink": "https://www.reddit.com/r/SaaS/comments/1yle752/where_do_you_deploy_your_apps_looking_for_render/",
+                    "link": "https://www.reddit.com/r/SaaS/comments/1yle752/where_do_you_deploy_your_apps_looking_for_render/",
+                    "url": "https://www.reddit.com/r/SaaS/comments/1yle752/where_do_you_deploy_your_apps_looking_for_render/",
+                    "score": 2,
+                    "num_comments": 10,
+                    "link_flair_text": null,
+                    "created_utc": "2026-12-15T11:34:58+00:00",
+                    "ageHours": 8.92,
+                    "postAgeMinutes": 535,
+                    "matchedPhrases": [
+                      "looking for",
+                      "alternative",
+                      "suggestions"
+                    ],
+                    "mentionedCompetitors": [
+                      "render",
+                      "dokploy",
+                      "hetzner"
+                    ],
+                    "intentType": "switching_vendor",
+                    "urgencyScore": 8,
+                    "painPoints": [
+                      "Unexpected outbound bandwidth charges",
+                      "Unpredictable pricing that increases with simple usage"
+                    ],
+                    "budgetSignals": [],
+                    "buyerProfile": "Software developer or SaaS founder looking for a cost-effective deployment platform",
+                    "publicBusinessDomain": null,
+                    "monitorName": null,
+                    "scraped_at": "2026-12-15T20:30:16.503094+00:00",
+                    "urgencyTier": "hot",
+                    "competitorCount": 3,
+                    "painPointCount": 2,
+                    "hasBudgetSignal": false
+                  },
+                  {
+                    "rowType": "subreddit_status",
+                    "subreddit": "SaaS",
+                    "status": "partial",
+                    "checked": 100,
+                    "tooOld": 0,
+                    "alreadySeen": 0,
+                    "filteredNoise": 96,
+                    "filteredByLlm": 17,
+                    "matched": 21,
+                    "qualified": 2,
+                    "llmErrors": 2,
+                    "skippedChargeCap": 0,
+                    "chargedLeads": 2,
+                    "chargedUsd": 0.016,
+                    "route": "archive",
+                    "errorReason": "2 candidate(s) failed Gemini classification",
+                    "monitorName": null,
+                    "checkedAt": "2026-12-15T20:30:16.503094+00:00",
+                    "accountingOk": true,
+                    "qualifiedRatePct": 2.0
+                  },
+                  {
+                    "rowType": "subreddit_status",
+                    "subreddit": "CRM",
+                    "status": "ok",
+                    "checked": 100,
+                    "tooOld": 93,
+                    "alreadySeen": 0,
+                    "filteredNoise": 7,
+                    "filteredByLlm": 1,
+                    "matched": 1,
+                    "qualified": 0,
+                    "llmErrors": 0,
+                    "skippedChargeCap": 0,
+                    "chargedLeads": 0,
+                    "chargedUsd": 0,
+                    "route": "archive",
+                    "errorReason": null,
+                    "monitorName": null,
+                    "checkedAt": "2026-12-15T20:30:16.503094+00:00",
+                    "accountingOk": true,
+                    "qualifiedRatePct": 0.0
+                  },
+                  {
+                    "rowType": "subreddit_status",
+                    "subreddit": "shopify",
+                    "status": "partial",
+                    "checked": 100,
+                    "tooOld": 58,
+                    "alreadySeen": 0,
+                    "filteredNoise": 39,
+                    "filteredByLlm": 1,
+                    "matched": 4,
+                    "qualified": 0,
+                    "llmErrors": 3,
+                    "skippedChargeCap": 0,
+                    "chargedLeads": 0,
+                    "chargedUsd": 0,
+                    "route": "archive",
+                    "errorReason": "3 candidate(s) failed Gemini classification",
+                    "monitorName": null,
+                    "checkedAt": "2026-12-15T20:30:16.503094+00:00",
+                    "accountingOk": true,
+                    "qualifiedRatePct": 0.0
+                  }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or malformed request."
+          },
+          "401": {
+            "description": "Missing or invalid Apify API token."
+          },
+          "402": {
+            "description": "Apify account payment or monthly usage limit problem."
+          },
+          "429": {
+            "description": "Apify rate limit; retry after the Retry-After interval."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Apify API token",
+        "description": "Apify API token from https://console.apify.com/settings/integrations."
+      }
+    },
+    "schemas": {
+      "ActorInput": {
+        "type": "object",
+        "title": "Reddit Buying-Intent Lead Radar input",
+        "description": "Configure target subreddits, product context, competitor names and spending cap. No input is required; defaults watch SaaS, CRM and shopify over the last 24 hours.",
+        "properties": {
+          "subreddits": {
+            "type": "array",
+            "description": "Subreddit names or links to monitor (e.g. SaaS, r/CRM, https://www.reddit.com/r/shopify/). Each subreddit is read newest-first.",
+            "default": [
+              "SaaS",
+              "CRM",
+              "shopify"
+            ],
+            "maxItems": 50
+          },
+          "productDescription": {
+            "type": "string",
+            "description": "Short description of your product, target buyer, and the problem you solve. Used to score relevance and buying intent."
+          },
+          "competitorNames": {
+            "type": "array",
+            "description": "Competitor brands or tools to track for competitor-burn, complaints, pricing frustration, and switching posts.",
+            "maxItems": 50
+          },
+          "intentPhrases": {
+            "type": "array",
+            "description": "Phrases that pre-match candidate posts before the classifier scores them (case-insensitive substring match). The default list covers B2B buying, comparison, hiring and competitor-burn signals; matched posts that are not real buying intent are rejected by the classifier and cost nothing.",
+            "default": [
+              "looking for",
+              "alternative to",
+              "alternatives to",
+              "alternative",
+              "alternatives",
+              "switching from",
+              "migrating from",
+              "recommend a",
+              "any recommendations",
+              "recommendation",
+              "suggestions",
+              "anyone using",
+              "anyone tried",
+              "experiences with",
+              "reviews",
+              "what do you use for",
+              "best tool for",
+              "which tool",
+              "which app",
+              "what tool",
+              "what app",
+              "is there a",
+              "need a tool",
+              "need a",
+              "need help with",
+              "hiring",
+              "vs",
+              "worth it",
+              "cheaper",
+              "too expensive",
+              "tired of",
+              "replacing",
+              "budget for"
+            ],
+            "maxItems": 100
+          },
+          "maxAgeHours": {
+            "type": "integer",
+            "description": "Only consider posts newer than this many hours. Default 24: with onlyNew on, an hourly schedule still returns each post once. Set 4 to keep only the freshest posts.",
+            "default": 24,
+            "minimum": 1,
+            "maximum": 168
+          },
+          "minUrgencyScore": {
+            "type": "integer",
+            "description": "Minimum buying-intent urgency score (1-10) required for a post to qualify as a lead.",
+            "default": 6,
+            "minimum": 1,
+            "maximum": 10
+          },
+          "onlyNew": {
+            "type": "boolean",
+            "description": "Skip post IDs already processed by earlier runs of the same monitor (stores up to 5,000 seen IDs per monitorName in a named Apify key-value store).",
+            "default": true
+          },
+          "monitorName": {
+            "type": "string",
+            "description": "Optional name for the KV-store deduplication memory when onlyNew is enabled. Give each scheduled watch its own name; defaults to a hash of your target inputs."
+          },
+          "maxChargeUsd": {
+            "type": "number",
+            "description": "Optional hard spending cap in USD for this run, including the $0.01 run start. Each qualified lead costs $0.008; the run stops scoring and saving leads before the next one would pass the cap. Leads left over are not marked as seen, so the next run can still deliver them.",
+            "minimum": 0.01
+          },
+          "maxPostsPerSubreddit": {
+            "type": "integer",
+            "description": "Safety cap on how many newest posts to scan per subreddit per run before moving to the next subreddit.",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 500
+          }
+        }
+      },
+      "Lead": {
+        "type": "object",
+        "description": "One qualified Reddit buying-intent or competitor-burn lead.",
+        "properties": {
+          "rowType": {
+            "type": "string",
+            "const": "lead",
+            "description": "Row discriminator for a charged qualified lead."
+          },
+          "id": {
+            "type": "string",
+            "description": "Reddit post ID."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "selftext": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "subreddit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Subreddit name without r/."
+          },
+          "author": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Public Reddit username, or example_user in bundled examples."
+          },
+          "permalink": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Canonical Reddit post URL."
+          },
+          "link": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "num_comments": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "link_flair_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_utc": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "postAgeMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "ageHours": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "matchedPhrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "intentType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "buying_recommendation",
+              "competitor_burn",
+              "switching_vendor",
+              "hiring_agency",
+              null
+            ]
+          },
+          "urgencyScore": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 10
+          },
+          "mentionedCompetitors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "painPoints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "budgetSignals": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "buyerProfile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "publicBusinessDomain": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Self-disclosed company domain from the post or public bio only; otherwise null."
+          },
+          "monitorName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scraped_at": {
+            "type": "string"
+          },
+          "urgencyTier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "hot",
+              "warm",
+              "watch",
+              null
+            ],
+            "description": "Starter-derived from urgencyScore: hot >= 8, warm >= 6, watch below 6."
+          },
+          "competitorCount": {
+            "type": "integer",
+            "description": "Starter-derived count of mentionedCompetitors."
+          },
+          "painPointCount": {
+            "type": "integer",
+            "description": "Starter-derived count of painPoints."
+          },
+          "hasBudgetSignal": {
+            "type": "boolean",
+            "description": "Starter-derived true when budgetSignals is non-empty."
+          }
+        },
+        "required": [
+          "rowType",
+          "id",
+          "subreddit",
+          "title",
+          "intentType",
+          "urgencyScore"
+        ]
+      },
+      "SubredditStatus": {
+        "type": "object",
+        "description": "Free per-subreddit diagnostic row emitted on every run.",
+        "properties": {
+          "rowType": {
+            "type": "string",
+            "const": "subreddit_status"
+          },
+          "subreddit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "error",
+              "charge_limit",
+              "skipped",
+              "no_results",
+              null
+            ]
+          },
+          "checked": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "tooOld": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "alreadySeen": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "filteredNoise": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "filteredByLlm": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "matched": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "qualified": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "llmErrors": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "skippedChargeCap": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "chargedLeads": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "chargedUsd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "route": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errorReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "monitorName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checkedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accountingOk": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Starter-derived: checked equals tooOld + alreadySeen + filteredNoise + qualified + llmErrors + skippedChargeCap."
+          },
+          "qualifiedRatePct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Starter-derived qualified / checked percentage rounded to 1 decimal."
+          }
+        },
+        "required": [
+          "rowType",
+          "subreddit",
+          "status",
+          "checked"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "subreddits": [
+    "SaaS",
+    "CRM",
+    "shopify"
+  ],
+  "maxAgeHours": 24,
+  "minUrgencyScore": 6,
+  "onlyNew": true,
+  "maxChargeUsd": 0.05
+}

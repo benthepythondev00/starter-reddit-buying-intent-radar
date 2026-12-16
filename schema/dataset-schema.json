@@ -1,0 +1,426 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "selftext": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "subreddit": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "author": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "permalink": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "link": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "score": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "num_comments": {
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "link_flair_text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "created_utc": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "postAgeMinutes": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Post age in whole minutes at scrape time."
+      },
+      "ageHours": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "matchedPhrases": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "intentType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "buying_recommendation",
+          "competitor_burn",
+          "switching_vendor",
+          "hiring_agency",
+          null
+        ]
+      },
+      "urgencyScore": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 1,
+        "maximum": 10
+      },
+      "mentionedCompetitors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "painPoints": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "budgetSignals": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "buyerProfile": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "publicBusinessDomain": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Explicitly self-disclosed public business domain from post text or public Reddit profile bio only; null otherwise."
+      },
+      "monitorName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scraped_at": {
+        "type": "string"
+      },
+      "status": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Status rows only: ok, empty, partial, error, charge_limit, skipped (or no_results when no subreddit was valid)."
+      },
+      "message": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "rowType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "lead",
+          "subreddit_status",
+          null
+        ],
+        "description": "'lead' for a charged qualified lead, 'subreddit_status' for the free per-subreddit status row."
+      },
+      "checked": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Posts read from the subreddit's newest listing."
+      },
+      "tooOld": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Posts older than maxAgeHours."
+      },
+      "alreadySeen": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Posts already seen by this monitor (onlyNew) or earlier in this run."
+      },
+      "filteredNoise": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Removed, AutoModerator, unmatched and classifier-rejected posts (free)."
+      },
+      "filteredByLlm": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Part of filteredNoise rejected by the classifier."
+      },
+      "matched": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Posts that matched an intent phrase or competitor and went to the classifier."
+      },
+      "qualified": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Qualified leads saved and charged."
+      },
+      "llmErrors": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Candidates the classifier failed on (free, retried next run)."
+      },
+      "skippedChargeCap": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Candidates not scored or delivered because maxChargeUsd was reached (free, retried next run)."
+      },
+      "chargedLeads": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Leads charged for this subreddit."
+      },
+      "chargedUsd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "USD charged for this subreddit's leads (the run start is charged once per run)."
+      },
+      "route": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "errorReason": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why a subreddit failed or was skipped (404, private, blocked route, charge cap); null when ok."
+      },
+      "checkedAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "anyOf": [
+      {
+        "required": [
+          "id"
+        ]
+      },
+      {
+        "required": [
+          "status"
+        ]
+      }
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "subreddit",
+          "title",
+          "intentType",
+          "urgencyScore",
+          "postAgeMinutes",
+          "mentionedCompetitors",
+          "painPoints",
+          "budgetSignals",
+          "buyerProfile",
+          "publicBusinessDomain",
+          "link"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "subreddit": {
+            "label": "Subreddit",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "intentType": {
+            "label": "Intent Type",
+            "format": "text"
+          },
+          "urgencyScore": {
+            "label": "Urgency (1-10)",
+            "format": "number"
+          },
+          "postAgeMinutes": {
+            "label": "Age (min)",
+            "format": "number"
+          },
+          "mentionedCompetitors": {
+            "label": "Competitors",
+            "format": "array"
+          },
+          "painPoints": {
+            "label": "Pain Points",
+            "format": "array"
+          },
+          "budgetSignals": {
+            "label": "Budget Signals",
+            "format": "array"
+          },
+          "buyerProfile": {
+            "label": "Buyer Profile",
+            "format": "text"
+          },
+          "publicBusinessDomain": {
+            "label": "Public Domain",
+            "format": "text"
+          },
+          "link": {
+            "label": "Post URL",
+            "format": "link"
+          }
+        }
+      }
+    },
+    "status": {
+      "title": "Subreddit status",
+      "transformation": {
+        "fields": [
+          "subreddit",
+          "status",
+          "checked",
+          "qualified",
+          "filteredNoise",
+          "alreadySeen",
+          "tooOld",
+          "llmErrors",
+          "skippedChargeCap",
+          "chargedUsd",
+          "errorReason"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "subreddit": {
+            "label": "Subreddit",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "checked": {
+            "label": "Checked",
+            "format": "number"
+          },
+          "qualified": {
+            "label": "Qualified (charged)",
+            "format": "number"
+          },
+          "filteredNoise": {
+            "label": "Filtered noise (free)",
+            "format": "number"
+          },
+          "alreadySeen": {
+            "label": "Already seen (free)",
+            "format": "number"
+          },
+          "tooOld": {
+            "label": "Too old",
+            "format": "number"
+          },
+          "llmErrors": {
+            "label": "Classifier errors",
+            "format": "number"
+          },
+          "skippedChargeCap": {
+            "label": "Skipped by cap",
+            "format": "number"
+          },
+          "chargedUsd": {
+            "label": "Charged USD",
+            "format": "number"
+          },
+          "errorReason": {
+            "label": "Error reason",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}
